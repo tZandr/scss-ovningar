@@ -1,0 +1,100 @@
+// 1.
+a {
+  text-decoration: none;
+  :hover {
+    text-decoration: underline;
+  }
+}
+
+// 2.
+nav {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: inline-block;
+  }
+  a {
+    display: block;
+    padding: 6px 12px;
+    text-decoration: none;
+  }
+}
+
+// 3.
+.border {
+  border: 1px solid #ccc;
+  padding: 10px;
+  color: #333;
+
+  &--success {
+    @extend .border;
+    border-color: green;
+  }
+  &--error {
+    @extend .border;
+    border-color: red;
+  }
+  &--warning {
+    @extend .border;
+    border-color: yellow;
+  }
+}
+
+// 4.
+@mixin border-radius($radius) {
+  -webkit-border-radius: $radius;
+  -moz-border-radius: $radius;
+  -ms-border-radius: $radius;
+  border-radius: $radius;
+}
+
+.box-square {
+  @include border-radius(0);
+}
+
+.box-rounded {
+  @include border-radius(10px);
+}
+
+// 5.
+$twitter: #55acee;
+$facebook: #3b5998;
+
+.btn {
+  min-width: 100px;
+  padding: 1em;
+  border-radius: 1em;
+  color: #fff;
+}
+
+.twitter {
+  @extend .btn;
+  background-color: $twitter;
+}
+.facebook {
+  @extend .btn;
+  background-color: $facebook;
+}
+
+// 6.
+$headings: (
+  h1: darkorange,
+  h2: royalblue,
+  h3: springgreen,
+);
+
+@each $tag, $color in $headings {
+  #{$tag} {
+    color: $color;
+  }
+}
+
+// 7.
+@for $i from 1 through 10 {
+  .margin-#{$i} {
+    margin: $i * 1px;
+  }
+}
