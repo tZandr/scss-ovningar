@@ -1,0 +1,82 @@
+// 1
+@mixin card {
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.profile {
+  @include card;
+}
+
+.product {
+  @include card;
+}
+
+// 2
+@mixin section-base {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 auto;
+}
+
+.about {
+  @include section-base;
+}
+
+.contact {
+  @include section-base;
+}
+
+// 3
+@mixin button($bg, $color: #fff) {
+  background-color: $bg;
+  color: $color;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  @include button(#007bff);
+}
+
+.btn-secondary {
+  @include button(#6c757d);
+}
+
+// 4
+@mixin card(
+  $radius: 0.5rem,
+  $pad: 1rem,
+  $shadow: 0 4px 12px rgba(0, 0, 0, 0.1)
+) {
+}
+
+.card-compact {
+  @include card(0.25rem, 0.5rem, 0 2px 6px rgba(0, 0, 0, 0.1));
+}
+.card-default {
+  @include card(0.5rem, 1rem, 0 4px 12px rgba(0, 0, 0, 0.2));
+}
+.card-emphasis {
+  @include card(0.75rem, 1.5rem, 0 6px 18px rgba(0, 0, 0, 0.3));
+}
+
+// 5
+@mixin on-hover {
+  &:hover {
+    @content; // varför ska man någonsin använda den här
+  }
+}
+
+a {
+  text-decoration: none;
+
+  @include on-hover {
+    text-decoration: underline;
+  }
+}
+
+// 6 skip
